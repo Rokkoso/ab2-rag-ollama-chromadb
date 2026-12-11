@@ -1,4 +1,5 @@
 import ollama
+
 from app.config import Settings
 
 
@@ -11,16 +12,18 @@ class OllamaClient:
     def embed(self, texts: list[str]) -> list[list[float]]:
         if not texts:
             return []
-        return self.client.embed(model=self.embed_model, input=texts)["embeddings"]
+        response = self.client.embed(model=self.embed_model, input=texts)
+        return response.embeddings
 
     def answer(self, question: str, context: str) -> str:
         from app.prompts import build_prompt
+
         response = self.client.chat(
             model=self.chat_model,
             messages=[{"role": "user", "content": build_prompt(question, context)}],
             options={"temperature": 0.1},
         )
-        return response["message"]["content"].strip()
+        return response.message.content.strip()
 
     def is_ready(self) -> bool:
         try:
