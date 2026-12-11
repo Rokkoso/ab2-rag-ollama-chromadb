@@ -1,0 +1,5 @@
+[
+  {"question":"¿Qué controles se aplican antes de una transferencia saliente?","expected_sources":["data/docs/transferencias.md"]},
+  {"question":"¿Qué debe hacerse ante una interrupción mayor?","expected_sources":["data/docs/continuidad.md"]},
+  {"question":"¿Cómo se verifican los respaldos?","expected_sources":["data/docs/continuidad.md"]}
+]
