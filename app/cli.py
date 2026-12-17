@@ -1,5 +1,6 @@
 import argparse
 import json
+
 from app.config import get_settings
 from app.service import RAGService
 
@@ -12,7 +13,8 @@ def main():
     ask = commands.add_parser("ask")
     ask.add_argument("--question", required=True)
     ask.add_argument("--top-k", type=int, default=None)
-    commands.add_parser("evaluate")
+    evaluate_cmd = commands.add_parser("evaluate")
+    evaluate_cmd.add_argument("--k", type=int, default=None)
     args = parser.parse_args()
     service = RAGService(get_settings())
     if args.command == "ingest":
@@ -21,7 +23,9 @@ def main():
         print(json.dumps(service.ask(args.question, args.top_k), ensure_ascii=False, indent=2))
     else:
         from app.evaluation import evaluate
-        print(json.dumps(evaluate(service), ensure_ascii=False, indent=2))
+
+        k = args.k or service.settings.top_k
+        print(json.dumps(evaluate(service, k=k), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

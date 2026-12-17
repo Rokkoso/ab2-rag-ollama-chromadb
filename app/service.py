@@ -20,10 +20,18 @@ class RAGService:
         query_embedding = self.llm.embed([question])[0]
         matches = self.store.search(query_embedding, top_k or self.settings.top_k)
         if not matches:
-            return {"answer": "No encontré documentos para responder. Primero ingiere información.", "sources": []}
+            return {
+                "answer": "No encontré documentos para responder. Primero ingiere información.",
+                "sources": [],
+            }
         context = "\n\n".join(f"[{i}] {m['text']}" for i, m in enumerate(matches, 1))
         sources = [
-            {"reference": i, "source": m["source"], "chunk_index": m["chunk_index"], "distance": m["distance"]}
+            {
+                "reference": i,
+                "source": m["source"],
+                "chunk_index": m["chunk_index"],
+                "distance": m["distance"],
+            }
             for i, m in enumerate(matches, 1)
         ]
         return {"answer": self.llm.answer(question, context), "sources": sources}

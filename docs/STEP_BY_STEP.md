@@ -39,13 +39,21 @@ Abre http://127.0.0.1:8000/docs. Prueba POST /ingest y POST /ask desde Swagger.
     pytest -q
     python -m app.cli evaluate
 
-Hit@k comprueba si la fuente esperada aparece dentro de los k resultados. Ajusta CHUNK_SIZE, CHUNK_OVERLAP y TOP_K en .env y compara resultados.
+El reporte muestra cuántos fragmentos hay en el índice y tres métricas sobre 12 preguntas:
+
+- Hit@1: la fuente esperada sale en primer lugar.
+- Hit@k: la fuente esperada aparece entre los k primeros resultados (k = TOP_K).
+- MRR: promedio de 1/posición de la primera fuente correcta.
+
+Ajusta CHUNK_SIZE, CHUNK_OVERLAP y TOP_K en .env, vuelve a ingerir y compara resultados. Reindexar reemplaza los fragmentos anteriores de cada documento.
 
 ## Troubleshooting
 
 - Connection refused en localhost:11434: inicia Ollama con brew services start ollama.
 - Modelo no encontrado: descarga qwen3:4b y nomic-embed-text con ollama pull.
 - Memoria insuficiente: usa un modelo de chat más pequeño y cambia OLLAMA_CHAT_MODEL.
+- La respuesta tarda mucho o muestra el razonamiento del modelo: deja OLLAMA_THINK=false en .env.
+- Instalación falla con "requires a different Python": crea el entorno con python3.12, no con 3.13.
 - Cambiaste el modelo de embeddings: elimina .chroma/ y reindexa.
 
 ## Seguridad

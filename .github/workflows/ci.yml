@@ -9,15 +9,26 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   quality:
-    name: Tests and static checks
+    name: Lint, format y tests (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]   # las versiones que declara pyproject.toml
+    env:
+      ANONYMIZED_TELEMETRY: "False"        # ChromaDB no envía telemetría desde CI
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
           cache: pip
       - name: Install
         run: |
@@ -25,5 +36,7 @@ jobs:
           pip install -e ".[dev]"
       - name: Ruff lint
         run: ruff check .
+      - name: Ruff format
+        run: ruff format --check .
       - name: Unit tests
         run: pytest -q

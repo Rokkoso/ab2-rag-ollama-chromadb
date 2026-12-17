@@ -10,7 +10,7 @@ Construí un laboratorio RAG local para demostrar el ciclo completo de una soluc
 - Ollama local: evita enviar documentos a APIs externas durante el laboratorio.
 - ChromaDB: almacenamiento vectorial persistente sencillo para una POC.
 - FastAPI: contratos HTTP tipados y OpenAPI automático.
-- Hit@k: mide si la fuente esperada aparece entre los primeros k resultados.
+- Hit@1, Hit@k y MRR: miden si la fuente esperada aparece entre los primeros resultados y en qué posición, sobre un golden set de 12 preguntas y 14 fragmentos.
 
 ## Preguntas para preparar
 

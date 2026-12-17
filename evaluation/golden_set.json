@@ -1,5 +1,14 @@
 [
-  {"question":"¿Qué controles se aplican antes de una transferencia saliente?","expected_sources":["data/docs/transferencias.md"]},
-  {"question":"¿Qué debe hacerse ante una interrupción mayor?","expected_sources":["data/docs/continuidad.md"]},
-  {"question":"¿Cómo se verifican los respaldos?","expected_sources":["data/docs/continuidad.md"]}
+  {"question": "¿Qué controles se aplican antes de una transferencia saliente?", "expected_sources": ["data/docs/transferencias.md"]},
+  {"question": "¿Qué pasa si quiero mandar plata por sobre mi límite diario?", "expected_sources": ["data/docs/transferencias.md"]},
+  {"question": "¿Qué debe hacerse ante una interrupción mayor?", "expected_sources": ["data/docs/continuidad.md"]},
+  {"question": "¿Cómo se verifican los respaldos?", "expected_sources": ["data/docs/continuidad.md"]},
+  {"question": "¿En qué horario se pueden hacer pasos a producción?", "expected_sources": ["data/docs/gestion-cambios.md"]},
+  {"question": "¿Puedo desplegar una versión nueva durante el cierre de mes?", "expected_sources": ["data/docs/gestion-cambios.md"]},
+  {"question": "¿Qué hago si el despliegue sale mal y hay que volver atrás?", "expected_sources": ["data/docs/gestion-cambios.md"]},
+  {"question": "¿En cuánto tiempo hay que responder una caída total del servicio?", "expected_sources": ["data/docs/gestion-incidentes.md"]},
+  {"question": "¿Qué pasa si la persona de turno no contesta el teléfono?", "expected_sources": ["data/docs/gestion-incidentes.md"]},
+  {"question": "¿Cuándo se exige un post mortem?", "expected_sources": ["data/docs/gestion-incidentes.md"]},
+  {"question": "¿Cada cuánto se revisan los permisos de los usuarios?", "expected_sources": ["data/docs/control-accesos.md"]},
+  {"question": "¿Qué ocurre con las cuentas de alguien que renuncia?", "expected_sources": ["data/docs/control-accesos.md"]}
 ]

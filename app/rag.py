@@ -1,6 +1,6 @@
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
 
 
 @dataclass(frozen=True)
@@ -48,5 +48,11 @@ def split_text(text: str, source: str, chunk_size: int, overlap: int) -> list[Ch
     return chunks
 
 
-def chunk_documents(documents: Iterable[tuple[str, str]], chunk_size: int, overlap: int) -> list[Chunk]:
-    return [chunk for text, source in documents for chunk in split_text(text, source, chunk_size, overlap)]
+def chunk_documents(
+    documents: Iterable[tuple[str, str]], chunk_size: int, overlap: int
+) -> list[Chunk]:
+    return [
+        chunk
+        for text, source in documents
+        for chunk in split_text(text, source, chunk_size, overlap)
+    ]

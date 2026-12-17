@@ -1,11 +1,15 @@
 from fastapi import FastAPI, HTTPException
+
 from app.config import get_settings
 from app.ollama_client import OllamaClient
 from app.schemas import AskRequest, AskResponse, IngestRequest, IngestResponse
 from app.service import RAGService
 
-app = FastAPI(title="LAB 2 — Local RAG API",
-              description="RAG local con Ollama, embeddings y ChromaDB.", version="1.0.0")
+app = FastAPI(
+    title="LAB 2 — Local RAG API",
+    description="RAG local con Ollama, embeddings y ChromaDB.",
+    version="1.0.0",
+)
 
 
 @app.get("/health")
